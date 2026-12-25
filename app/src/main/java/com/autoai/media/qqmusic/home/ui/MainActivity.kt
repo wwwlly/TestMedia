@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import com.autoai.media.qqmusic.activity.MediaActivity
+import com.autoai.media.qqmusic.activity.SurfaceVideoActivity
 import com.autoai.media.qqmusic.databinding.ActivityMainBinding
 import com.autoai.media.qqmusic.dialog.TestDialogFragment
 
@@ -21,6 +22,9 @@ class MainActivity : AppCompatActivity() {
         binding.showCustomAnimation.setOnClickListener { showDialog(TestDialogFragment.WindowAnimationMode.CUSTOM) }
         binding.showSystemAnimation.setOnClickListener { showDialog(TestDialogFragment.WindowAnimationMode.SYSTEM_DEFAULT) }
         binding.showNoAnimation.setOnClickListener { showDialog(TestDialogFragment.WindowAnimationMode.NONE) }
+        binding.openSurfaceVideo.setOnClickListener {
+            startActivity(Intent(this, SurfaceVideoActivity::class.java))
+        }
         binding.openMedia.setOnClickListener {
             startActivity(Intent(this, MediaActivity::class.java))
         }

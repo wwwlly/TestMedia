@@ -46,3 +46,19 @@ adb shell dumpsys window windows
 两页通过 MediaSessionConnection 连接 MusicBrowserService，不依赖具体播放器或媒体数据源。
 
 界面验证：列表选歌、详情上下曲/暂停恢复/停止/seek、返回列表后重新打开详情，以及从通知栏恢复详情。
+
+## ExoPlayer + SurfaceView 独立视频测试
+
+首页点击“ExoPlayer + SurfaceView 视频测试”进入。复用项目已有 Media3 ExoPlayer 1.3.1，
+默认静音循环播放后排天气的 `weather_cloudy_1.mp4`（1540×910），也可通过系统文件选择器打开本地视频。
+支持播放/暂停、从头播放和恢复默认视频，按比例显示画面；退出页面释放播放器，返回页面恢复进度。
+页面显示 Surface 是否创建、首帧是否到达、视频原始尺寸、播放状态和错误信息。
+该入口使用普通 Activity 窗口和原生 SurfaceView，不添加圆角裁剪，也不连接音乐播放服务。
+它用于建立独立播放基线，不能直接等同于 TSA 的 ExoPlayer 2.16.0、悬浮窗口或 Surface 圆角路径。
+
+```powershell
+.\gradlew.bat :app:assembleQaDebug
+adb logcat -s SurfaceVideoTest:I
+```
+
+设备验证：默认视频循环、暂停恢复、从头播放、选择其他视频、选择器取消、退出重进、旋转和无效视频错误提示。

@@ -26,6 +26,11 @@
         <activity
             android:name="com.autoai.media.qqmusic.activity.MediaActivity"
             android:exported="false" />
+        <activity
+            android:name="com.autoai.media.qqmusic.activity.SurfaceVideoActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:theme="@style/Theme.TestMedia" />
         <service
             android:name="com.autoai.media.qqmusic.service.MusicBrowserService"
             android:exported="true"

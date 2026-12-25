@@ -51,4 +51,10 @@
     <string name="error_unknown_media_id">找不到歌曲：%1$s</string>
     <string name="error_player_native">播放器错误：%1$d（%2$d）</string>
     <string name="error_player_operation">播放器操作失败</string>
+    <string name="open_surface_video">ExoPlayer + SurfaceView 视频测试</string>
+    <string name="surface_video_title">SurfaceView 视频测试（静音循环）</string>
+    <string name="choose_local_video">选择本地视频</string>
+    <string name="use_default_video">默认天气视频</string>
+    <string name="restart_video">从头播放</string>
+    <string name="surface_video_status">状态：%1$s · Surface：%2$s · 已收到首帧：%3$s\n视频：%4$d×%5$d\n来源：%6$s</string>
 </resources>
