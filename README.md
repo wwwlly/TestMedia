@@ -13,13 +13,13 @@
 使用 JDK 17：
 
 ```shell
-./gradlew assembleDebug
+./gradlew :app:assembleQaDebug
 ```
 
 Windows：
 
 ```powershell
-.\gradlew.bat assembleDebug
+.\gradlew.bat :app:assembleQaDebug
 ```
 
 ## 核对 Window 动画

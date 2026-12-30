@@ -12,11 +12,10 @@ import android.os.SystemClock
 import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.widget.SeekBar
-import androidx.appcompat.app.AppCompatActivity
 import com.autoai.media.qqmusic.databinding.ActivityPlaybackBinding
 import java.util.Locale
 
-class PlaybackActivity : AppCompatActivity() {
+class PlaybackActivity : BaseActivity() {
     private lateinit var binding: ActivityPlaybackBinding
     private lateinit var connection: MediaSessionConnection
     private val handler = Handler(Looper.getMainLooper())

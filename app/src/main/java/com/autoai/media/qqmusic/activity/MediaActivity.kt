@@ -10,13 +10,12 @@ import android.support.v4.media.MediaBrowserCompat
 import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.view.View
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.autoai.media.qqmusic.databinding.ActivityMediaBinding
 import com.autoai.media.qqmusic.service.MusicBrowserService
 
 /** 歌曲列表页，数据只来自 MediaBrowser，不依赖具体数据源。 */
-class MediaActivity : AppCompatActivity() {
+class MediaActivity : BaseActivity() {
     private lateinit var binding: ActivityMediaBinding
     private lateinit var connection: MediaSessionConnection
     private val songs = SongAdapter { id ->

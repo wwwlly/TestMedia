@@ -3,16 +3,14 @@ package com.autoai.media.qqmusic
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import androidx.appcompat.app.AppCompatActivity
+import com.autoai.media.qqmusic.activity.BaseActivity
 import com.autoai.media.qqmusic.activity.MediaActivity
+import com.autoai.media.qqmusic.activity.SurfaceVideoActivity
 import com.autoai.media.qqmusic.databinding.ActivityMainBinding
 import com.autoai.media.qqmusic.dialog.TestDialogFragment
 
-/**
- * 原主入口，已由 [com.autoai.media.qqmusic.home.ui.MainActivity] 替代。
- * 保留原实现供参考，Manifest 启动入口已指向新类。
- */
-class MainActivity : AppCompatActivity() {
+/** 应用主 Activity，各车型的兼容入口通过 activity-alias 指向此类。 */
+class MainActivity : BaseActivity() {
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,6 +22,9 @@ class MainActivity : AppCompatActivity() {
         binding.showCustomAnimation.setOnClickListener { showDialog(TestDialogFragment.WindowAnimationMode.CUSTOM) }
         binding.showSystemAnimation.setOnClickListener { showDialog(TestDialogFragment.WindowAnimationMode.SYSTEM_DEFAULT) }
         binding.showNoAnimation.setOnClickListener { showDialog(TestDialogFragment.WindowAnimationMode.NONE) }
+        binding.openSurfaceVideo.setOnClickListener {
+            startActivity(Intent(this, SurfaceVideoActivity::class.java))
+        }
         binding.openMedia.setOnClickListener {
             startActivity(Intent(this, MediaActivity::class.java))
         }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <meta-data
+            android:name="app_intent"
+            android:value="com.autoai.media.qqmusic.home.ui.MainActivity"
+            tools:replace="android:value" />
+        <!-- 800d 车机入口别名，复用包名下的主 Activity。 -->
+        <activity-alias
+            android:name="com.autoai.media.qqmusic.home.ui.MainActivity"
+            android:exported="true"
+            android:targetActivity="com.autoai.media.qqmusic.MainActivity" />
+    </application>
+</manifest>

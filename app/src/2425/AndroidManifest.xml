@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <meta-data
+            android:name="app_intent"
+            android:value="com.autoai.media.center.home.ui.MainActivity"
+            tools:replace="android:value" />
+        <!-- 兼容车机按 applicationId 拼接首页类名的启动方式，仅对 2425 变体生效。 -->
+        <activity-alias
+            android:name="com.autoai.media.center.home.ui.MainActivity"
+            android:exported="true"
+            android:targetActivity="com.autoai.media.qqmusic.MainActivity" />
+    </application>
+</manifest>

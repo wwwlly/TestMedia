@@ -12,10 +12,10 @@
         android:theme="@style/lexus_theme">
 
         <meta-data android:name="mediatype" android:value="audio" />
-        <meta-data android:name="app_intent" android:value="com.autoai.media.qqmusic.home.ui.MainActivity" />
+        <meta-data android:name="app_intent" android:value="com.autoai.media.qqmusic.MainActivity" />
 
         <activity
-            android:name=".home.ui.MainActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

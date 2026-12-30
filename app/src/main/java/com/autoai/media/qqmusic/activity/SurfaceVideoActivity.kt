@@ -7,7 +7,6 @@ import android.util.Log
 import android.view.SurfaceHolder
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -17,7 +16,7 @@ import com.autoai.media.qqmusic.R
 import com.autoai.media.qqmusic.databinding.ActivitySurfaceVideoBinding
 
 /** 独立 SurfaceView 视频测试，不连接现有音乐播放服务。 */
-class SurfaceVideoActivity : AppCompatActivity() {
+class SurfaceVideoActivity : BaseActivity() {
     private lateinit var binding: ActivitySurfaceVideoBinding
     private lateinit var videoUri: Uri
     private var player: ExoPlayer? = null
