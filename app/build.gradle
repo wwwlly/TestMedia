@@ -72,6 +72,7 @@ android {
         create('qa') {
             dimension = 'edition'
             applicationId = 'com.autoai.media.qqmusic.test'
+            buildConfigField 'boolean', 'HIDE_WIDGET_BAR', 'true'
             isDefault true
         }
     }
@@ -100,4 +101,17 @@ dependencies {
     // media3 暂时不用
     implementation 'androidx.media3:media3-exoplayer:1.3.1'
     implementation 'androidx.media3:media3-session:1.3.1'
+}
+
+// 每个变体打包成功后，复制 APK 并按 TestMedia-车型-构建类型.apk 命名。
+android.applicationVariants.all { variant ->
+    variant.assembleProvider.configure {
+        doLast {
+            project.copy {
+                from variant.outputs.collect { output -> output.outputFile }
+                into rootProject.file('output/apks')
+                rename { "TestMedia-${variant.flavorName}-${variant.buildType.name}.apk" }
+            }
+        }
+    }
 }
